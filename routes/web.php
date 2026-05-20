@@ -152,6 +152,8 @@ Route::middleware('auth')->group(function () {
         Route::post('/admin/traders', [AdminDashboardController::class, 'store'])->name('admin.traders.store');
         Route::get('/admin/trader-approvals', [TraderApprovalController::class, 'index'])->name('admin.trader-approvals');
         Route::post('/admin/trader-approvals/{user}/approve', [TraderApprovalController::class, 'approve'])->name('admin.trader-approvals.approve');
+        Route::get('/admin/customers', [AdminDashboardController::class, 'customerManagement'])->name('admin.customers');
+        Route::patch('/admin/customers/{user}/toggle-status', [AdminDashboardController::class, 'toggleCustomerStatus'])->name('admin.customers.toggle-status');
     });
 });
 

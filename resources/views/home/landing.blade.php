@@ -47,6 +47,10 @@
   .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.5); cursor: pointer; transition: background .2s, transform .2s; }
   .dot.active { background: #fff; transform: scale(1.3); }
 
+  .hero-slide { position: relative; width: 100%; height: 100%; min-height: 220px; background-size: cover; background-position: right center; display: flex; align-items: center; }
+  .hero-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(2,6,23,0.65) 0%, rgba(2,6,23,0.35) 45%, rgba(2,6,23,0.05) 70%); }
+  .hero-slide-content { position: relative; z-index: 1; padding: 32px 48px; max-width: 520px; color: #fff; }
+
   .cat-pill { display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; }
   .cat-pill:hover .cat-icon-wrap { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light); }
   .cat-icon-wrap { width: 64px; height: 64px; border-radius: 50%; background: #fff; border: 2px solid #e5e7eb; display: flex; align-items: center; justify-content: center; font-size: 28px; transition: all .2s; }
@@ -138,6 +142,12 @@
     .section-title {
       font-size: 18px;
     }
+  }
+
+  @media (max-width: 768px) {
+    .hero-slide { background-position: center; }
+    .hero-slide-content { padding: 24px; text-align: center; margin: 0 auto; }
+    .hero-overlay { background: linear-gradient(180deg, rgba(2,6,23,0.6) 0%, rgba(2,6,23,0.2) 60%, rgba(2,6,23,0) 100%); }
   }
 </style>
 </head>
@@ -246,68 +256,43 @@
     <!-- HERO BANNER SLIDER -->
     <div class="flex-1 relative overflow-hidden rounded-lg shadow-sm" style="max-height:380px; min-height:220px;">
       <div id="sliderTrack" class="slider-track h-full">
-        <!-- SLIDE 1 -->
         <div class="slide h-full" style="min-height:220px;">
-          <div class="w-full h-full flex items-center" style="background: #122744; min-height:220px; padding: 32px 48px;">
-            <div class="flex-1 text-white">
-              <span class="inline-block bg-blue-200 text-blue-900 text-xs font-black px-3 py-1 rounded-full mb-4 uppercase tracking-widest">Fresh Today</span>
-              <h2 class="font-banner font-black text-3xl sm:text-5xl leading-tight mb-3">Fresh<br><span class="text-blue-200">Vegetables</span></h2>
-              <p class="text-blue-100 text-sm sm:text-base mb-6 max-w-xs">Harvested today. Delivered on time. Pure quality.</p>
-              <a href="{{ route('products.index') }}" class="inline-block bg-white text-blue-800 font-bold text-sm px-6 py-3 rounded-full hover:bg-gray-100 transition-colors shadow-lg">Shop Now →</a>
-            </div>
-            <div class="hidden sm:flex items-center justify-center w-56 h-56 shrink-0">
-              <span style="font-size: 120px; filter: drop-shadow(0 8px 24px rgba(0,0,0,0.25));"></span>
+          <div class="hero-slide" style="background-image: url('{{ asset('product_image/fish 1.png') }}');">
+            <div class="hero-overlay"></div>
+            <div class="hero-slide-content">
+              <span class="inline-block bg-white/20 text-white text-xs font-black px-3 py-1 rounded-full mb-4 uppercase tracking-widest">Seafood</span>
+              <h2 class="font-banner font-black text-3xl sm:text-5xl leading-tight mb-3">Fresh Catch<br><span class="text-cyan-200">Every Week</span></h2>
+              <p class="text-blue-100 text-sm sm:text-base mb-6 max-w-sm">Premium salmon and seafood packed cold and delivered fast.</p>
+              <a href="{{ route('products.index') }}" class="inline-block bg-white text-slate-900 font-bold text-sm px-6 py-3 rounded-full hover:bg-gray-100 transition-colors shadow-lg">Shop Seafood →</a>
             </div>
           </div>
         </div>
 
-        <!-- SLIDE 2 -->
         <div class="slide h-full" style="min-height:220px;">
-          <div class="w-full h-full flex items-center" style="background: #122744; min-height:220px; padding: 32px 48px;">
-            <div class="flex-1 text-white">
-              <span class="inline-block bg-white text-blue-700 text-xs font-black px-3 py-1 rounded-full mb-4 uppercase tracking-widest">Flash Sale</span>
-              <h2 class="font-banner font-black text-3xl sm:text-5xl leading-tight mb-3">Up to <span class="text-blue-200">40% Off</span><br>This Week!</h2>
-              <p class="text-blue-100 text-sm sm:text-base mb-6 max-w-xs">Limited-time deals on seasonal produce. Don't miss out!</p>
-              <a href="{{ route('rfq') }}" class="inline-block bg-white text-blue-900 font-bold text-sm px-6 py-3 rounded-full hover:bg-gray-100 transition-colors shadow-lg">Grab the Deal →</a>
-            </div>
-            <div class="hidden sm:flex items-center justify-center w-56 h-56 shrink-0">
-              <span style="font-size: 110px; filter: drop-shadow(0 8px 24px rgba(0,0,0,0.25));"></span>
+          <div class="hero-slide" style="background-image: url('{{ asset('product_image/macron 1.png') }}');">
+            <div class="hero-overlay"></div>
+            <div class="hero-slide-content">
+              <span class="inline-block bg-white/20 text-white text-xs font-black px-3 py-1 rounded-full mb-4 uppercase tracking-widest">Bakery</span>
+              <h2 class="font-banner font-black text-3xl sm:text-5xl leading-tight mb-3">Sweet Treats<br><span class="text-rose-200">Made Fresh</span></h2>
+              <p class="text-pink-100 text-sm sm:text-base mb-6 max-w-sm">Desserts and pastries crafted daily by local bakers.</p>
+              <a href="{{ route('products.index') }}" class="inline-block bg-white text-slate-900 font-bold text-sm px-6 py-3 rounded-full hover:bg-gray-100 transition-colors shadow-lg">Shop Bakery →</a>
             </div>
           </div>
         </div>
 
-        <!-- SLIDE 3 -->
         <div class="slide h-full" style="min-height:220px;">
-          <div class="w-full h-full flex items-center" style="background: #122744; min-height:220px; padding: 32px 48px;">
-            <div class="flex-1 text-white">
-              <span class="inline-block bg-blue-300 text-blue-900 text-xs font-black px-3 py-1 rounded-full mb-4 uppercase tracking-widest">New Arrivals</span>
-              <h2 class="font-banner font-black text-3xl sm:text-5xl leading-tight mb-3">Premium<br><span class="text-blue-200">Dairy & Eggs</span></h2>
-              <p class="text-blue-100 text-sm sm:text-base mb-6 max-w-xs">Fresh dairy products and organic eggs delivered fresh daily.</p>
-              <a href="{{ route('products.index') }}" class="inline-block bg-white text-blue-800 font-bold text-sm px-6 py-3 rounded-full hover:bg-gray-100 transition-colors shadow-lg">Shop Dairy →</a>
-            </div>
-            <div class="hidden sm:flex items-center justify-center w-56 h-56 shrink-0">
-              <span style="font-size: 110px; filter: drop-shadow(0 8px 24px rgba(0,0,0,0.25));"></span>
-            </div>
-          </div>
-        </div>
-
-        <!-- SLIDE 4 -->
-        <div class="slide h-full" style="min-height:220px;">
-          <div class="w-full h-full flex items-center" style="background: #122744; min-height:220px; padding: 32px 48px;">
-            <div class="flex-1 text-white">
-              <span class="inline-block bg-purple-200 text-purple-900 text-xs font-black px-3 py-1 rounded-full mb-4 uppercase tracking-widest">Freshly Baked</span>
-              <h2 class="font-banner font-black text-3xl sm:text-5xl leading-tight mb-3">Artisan<br><span class="text-purple-200">Bakery</span></h2>
-              <p class="text-blue-100 text-sm sm:text-base mb-6 max-w-xs">Fresh bakes crafted by local bakers every morning.</p>
-              <a href="{{ route('products.index') }}" class="inline-block bg-white text-purple-800 font-bold text-sm px-6 py-3 rounded-full hover:bg-gray-100 transition-colors shadow-lg">Shop Bakery →</a>
-            </div>
-            <div class="hidden sm:flex items-center justify-center w-56 h-56 shrink-0">
-              <span style="font-size: 110px; filter: drop-shadow(0 8px 24px rgba(0,0,0,0.25));"></span>
+          <div class="hero-slide" style="background-image: url('{{ asset('product_image/meat 1.png') }}');">
+            <div class="hero-overlay"></div>
+            <div class="hero-slide-content">
+              <span class="inline-block bg-white/20 text-white text-xs font-black px-3 py-1 rounded-full mb-4 uppercase tracking-widest">Butcher</span>
+              <h2 class="font-banner font-black text-3xl sm:text-5xl leading-tight mb-3">Prime Cuts<br><span class="text-amber-200">Delivered Fresh</span></h2>
+              <p class="text-amber-100 text-sm sm:text-base mb-6 max-w-sm">Expertly prepared meats for every meal and occasion.</p>
+              <a href="{{ route('products.index') }}" class="inline-block bg-white text-slate-900 font-bold text-sm px-6 py-3 rounded-full hover:bg-gray-100 transition-colors shadow-lg">Shop Meat →</a>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- SLIDER CONTROLS -->
       <button class="slider-btn" id="prevBtn" style="left:12px;" onclick="changeSlide(-1)">
         <span class="material-symbols-outlined" style="font-size:20px;">chevron_left</span>
       </button>
@@ -315,12 +300,10 @@
         <span class="material-symbols-outlined" style="font-size:20px;">chevron_right</span>
       </button>
 
-      <!-- DOTS -->
       <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2" id="sliderDots">
         <div class="dot active" onclick="goToSlide(0)"></div>
         <div class="dot" onclick="goToSlide(1)"></div>
         <div class="dot" onclick="goToSlide(2)"></div>
-        <div class="dot" onclick="goToSlide(3)"></div>
       </div>
     </div>
 
@@ -630,21 +613,26 @@
 
 <script>
 // BANNER SLIDER
+const sliderTrack = document.getElementById('sliderTrack');
+const sliderDots = sliderTrack ? document.querySelectorAll('.dot') : [];
 let currentSlide = 0;
-const totalSlides = 4;
+let totalSlides = sliderTrack ? sliderTrack.children.length : 0;
 let autoSlide;
 
 function goToSlide(n) {
+  if (!sliderTrack || totalSlides === 0) return;
   currentSlide = n;
-  document.getElementById('sliderTrack').style.transform = `translateX(-${n * 100}%)`;
-  document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === n));
+  sliderTrack.style.transform = `translateX(-${n * 100}%)`;
+  sliderDots.forEach((d, i) => d.classList.toggle('active', i === n));
 }
 function changeSlide(dir) {
+  if (!sliderTrack || totalSlides === 0) return;
   currentSlide = (currentSlide + dir + totalSlides) % totalSlides;
   goToSlide(currentSlide);
   resetAuto();
 }
 function resetAuto() {
+  if (!sliderTrack || totalSlides === 0) return;
   clearInterval(autoSlide);
   autoSlide = setInterval(() => changeSlide(1), 4500);
 }

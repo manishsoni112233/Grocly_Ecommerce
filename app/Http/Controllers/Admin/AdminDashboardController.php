@@ -64,6 +64,15 @@ class AdminDashboardController extends Controller
             // Execute: retrieve the collection
             ->get();
 
+        // Set: query all customers, ordered by creation date
+        $customers = User::whereRaw('LOWER(urole) = ?', ['customer'])
+            // Eager load: customer profile
+            ->with('customer')
+            // Order: sort by creation date descending
+            ->orderBy('createdat', 'desc')
+            // Execute: retrieve the collection
+            ->get();
+
         // Set: build statistics array for dashboard display
         $stats = [
             // Stat: total count of trader users
@@ -78,11 +87,13 @@ class AdminDashboardController extends Controller
             'total_orders' => Order::count(),
             // Stat: orders with status Pending
             'pending_orders' => Order::where('status', 'Pending')->count(),
+            // Stat: total count of customer users
+            'total_customers' => $customers->count(),
         ];
 // End: stats array
 
-        // Render view: admin dashboard with traders and stats data
-        return view('admin.dashboard', compact('traders', 'stats'));
+        // Render view: admin dashboard with traders, customers and stats data
+        return view('admin.dashboard', compact('traders', 'customers', 'stats'));
     }
 // End: index method
 
@@ -211,6 +222,58 @@ class AdminDashboardController extends Controller
             ->with('status', 'Logged in as '.$trader->firstname.' '.$trader->lastname.'.');
     }
 // End: loginAsTrader method
+
+    // Show customer management page — list all customers with enable/disable controls
+    public function customerManagement(Request $request)
+// Method: display the customer management view
+    {
+// Begin: customerManagement method body
+        // Set: verify the requesting user is an admin
+        $this->ensureAdmin($request);
+
+        // Set: query all customers ordered by creation date
+        $customers = User::whereRaw('LOWER(urole) = ?', ['customer'])
+            // Eager load: customer profile for address info
+            ->with('customer')
+            // Order: sort by creation date descending
+            ->orderBy('createdat', 'desc')
+            // Execute: retrieve the collection
+            ->get();
+
+        // Render view: admin customer management page
+        return view('admin.customers', compact('customers'));
+    }
+// End: customerManagement method
+
+    // Toggle customer active status — enable or disable a customer account
+    public function toggleCustomerStatus(Request $request, User $user)
+// Method: toggle the isactive flag on a customer user
+    {
+// Begin: toggleCustomerStatus method body
+        // Set: verify the requesting user is an admin
+        $this->ensureAdmin($request);
+
+        // Check: if targeted user's role is not customer
+        if (strtolower($user->urole) !== 'customer') {
+            // Return: redirect back with error message
+            return back()->withErrors(['error' => 'Selected user is not a customer.']);
+        }
+// End: customer role validation
+
+        // Toggle: flip the isactive boolean
+        $user->isactive = ! $user->isactive;
+        // Persist: save the change to database
+        $user->save();
+
+        // Set: human-readable status label
+        $status = $user->isactive ? 'enabled' : 'disabled';
+
+        // Redirect: back to admin dashboard with confirmation
+        return redirect()->route('admin.dashboard')
+            // Flash session data: toggle result message
+            ->with('status', 'Customer "'.$user->firstname.' '.$user->lastname.'" has been '.$status.'.');
+    }
+// End: toggleCustomerStatus method
 
     // Gate check: only admin role passes
     private function ensureAdmin(Request $request): void

@@ -33,6 +33,10 @@
             <div style="font-size:24px;font-weight:700;">{{ $stats['total_products'] }}</div>
         </div>
         <div style="background:#F8F9FA;border:1px solid var(--border);border-radius:12px;padding:16px;">
+            <div style="font-size:11px;color:var(--text-light);text-transform:uppercase;">Customers</div>
+            <div style="font-size:24px;font-weight:700;">{{ $stats['total_customers'] }}</div>
+        </div>
+        <div style="background:#F8F9FA;border:1px solid var(--border);border-radius:12px;padding:16px;">
             <div style="font-size:11px;color:var(--text-light);text-transform:uppercase;">Orders</div>
             <div style="font-size:24px;font-weight:700;">{{ $stats['total_orders'] }}</div>
             <div style="font-size:12px;color:var(--text-light);">{{ $stats['pending_orders'] }} pending</div>
@@ -124,6 +128,39 @@
                             <button type="submit" class="btn-primary btn-sm" style="background:#16A34A;">Approve</button>
                         </form>
                     @endif
+                </div>
+            </div>
+        @endforeach
+    </div>
+
+    <h2 style="font-size:20px;margin:32px 0 16px;">Customers</h2>
+
+    <div style="display:grid;gap:10px;">
+        @foreach($customers as $customer)
+            <div style="border:1px solid var(--border);border-radius:12px;padding:14px;display:flex;justify-content:space-between;align-items:center;gap:16px;">
+                <div>
+                    <div style="font-weight:700;">
+                        {{ $customer->firstname }} {{ $customer->lastname }}
+                    </div>
+                    <div style="font-size:12px;color:var(--text-light);">
+                        {{ $customer->email }}
+                        @if($customer->phone)
+                            · {{ $customer->phone }}
+                        @endif
+                        · Status:
+                        <span style="color:{{ $customer->isactive ? '#16A34A' : '#DC2626' }};font-weight:600;">
+                            {{ $customer->isactive ? 'Active' : 'Disabled' }}
+                        </span>
+                    </div>
+                </div>
+                <div style="display:flex;gap:8px;">
+                    <form method="POST" action="{{ route('admin.customers.toggle-status', $customer->user_id) }}">
+                        @csrf
+                        @method('PATCH')
+                        <button type="submit" class="btn-primary btn-sm" style="background:{{ $customer->isactive ? '#DC2626' : '#16A34A' }};">
+                            {{ $customer->isactive ? 'Disable' : 'Enable' }}
+                        </button>
+                    </form>
                 </div>
             </div>
         @endforeach
